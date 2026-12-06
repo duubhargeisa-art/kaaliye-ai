@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaaliye AI — Super Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+
+    <!-- Top Admin Header -->
+    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg shadow-emerald-500/20">K</div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg font-extrabold text-white">Kaaliye AI</h1>
+                        <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">SUPER ADMIN</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Maamulka Macaamiisha, Lacag-bixinta ZAAD/eDahab &amp; Xirmooyinka</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-right hidden sm:block text-xs">
+                    <div class="text-slate-400">Lambarrada Lacag-ururinta:</div>
+                    <div class="text-emerald-400 font-bold">ZAAD: 063 4509864 | eDahab: 065 4509864</div>
+                </div>
+                <button onclick="openAddModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+                    + Ku Dar Ganacsi Cusub
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Summary Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                <div class="text-xs text-slate-400">Wadarta Dakhliga Bishaan</div>
+                <div id="statRevenue" class="text-3xl font-extrabold text-emerald-400 mt-1">$180</div>
+                <div class="text-xs text-slate-500 mt-1">Lacagta soo xarootay (Active)</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                <div class="text-xs text-slate-400">Ganacsiyada Shaqeynaya</div>
+                <div id="statActive" class="text-3xl font-extrabold text-white mt-1">3</div>
+                <div class="text-xs text-emerald-400 mt-1">● Online 24/7</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                <div class="text-xs text-slate-400">Kuwa Xiran (Lacag Sugaya)</div>
+                <div id="statSuspended" class="text-3xl font-extrabold text-rose-400 mt-1">2</div>
+                <div class="text-xs text-rose-400/80 mt-1">Auto-Suspended (API Xiran)</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                <div class="text-xs text-slate-400">Fariimaha Guud ee Bishaan</div>
+                <div id="statMessages" class="text-3xl font-extrabold text-white mt-1">6,420</div>
+                <div class="text-xs text-slate-400 mt-1">Kharashka AI: ~$3.20</div>
+            </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+            <div class="flex gap-2">
+                <button onclick="filterClients('all')" id="fAll" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-slate-700">Dhammaan (5)</button>
+                <button onclick="filterClients('active')" id="fActive" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Kuwa Furan (Active)</button>
+                <button onclick="filterClients('suspended')" id="fSuspended" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Kuwa Xiran (Suspended)</button>
+            </div>
+            <input id="searchInput" onkeyup="renderTable()" type="text" placeholder="Raadi magaca ganacsiga ama lambarka..." class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-emerald-500">
+        </div>
+
+        <!-- Clients Table -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/60 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                            <th class="py-3.5 px-5">Ganacsiga &amp; Goobta</th>
+                            <th class="py-3.5 px-4">WhatsApp-ka</th>
+                            <th class="py-3.5 px-4">Xirmada</th>
+                            <th class="py-3.5 px-4">Isticmaalka Fariimaha</th>
+                            <th class="py-3.5 px-4">Taariikhda Dhicitaanka</th>
+                            <th class="py-3.5 px-4">Xaaladda</th>
+                            <th class="py-3.5 px-5 text-right">Maamul (1-Click)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody" class="divide-y divide-slate-800/80 text-sm">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: Add New Business -->
+    <div id="addModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h2 class="text-lg font-extrabold text-white mb-1">Ku Dar Ganacsi Cusub</h2>
+            <p class="text-xs text-slate-400 mb-4">Geli xogta xarunta cusub si aad ugu furto Kaaliye AI.</p>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Magaca Ganacsiga</label>
+                    <input id="newName" type="text" placeholder="Tusaale: Gargaar Hospital" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Nooca Ganacsiga</label>
+                    <input id="newSector" type="text" placeholder="Tusaale: Isbitaal / Travel / Dukaan" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Lambarka WhatsApp-ka</label>
+                    <input id="newPhone" type="text" placeholder="+252 63 XXXXXXX" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Dooro Xirmada</label>
+                    <select id="newPlan" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+                        <option value="Basic|30|1500">Basic — $30/bishii (1,500 fariin)</option>
+                        <option value="Pro|50|4000" selected>Pro — $50/bishii (4,000 fariin)</option>
+                        <option value="Enterprise|100|15000">Enterprise — $100/bishii (Unlimited)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="closeAddModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Ka Noqo</button>
+                <button onclick="addNewClient()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2 rounded-xl text-xs">Fur Akoonka Hadda</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+
+        let clients = [
+            { id: 1, name: "Amal Travel Agency", sector: "Travel & Dalxiis", phone: "+252 63 4809115", plan: "Pro", price: 50, used: 1840, limit: 4000, expiry: "2026-12-18", status: "active" },
+            { id: 2, name: "City Hospital Hargeisa", sector: "Isbitaal", phone: "+252 63 4825002", plan: "Enterprise", price: 100, used: 3120, limit: 15000, expiry: "2026-12-15", status: "active" },
+            { id: 3, name: "Kush Brand Fashion", sector: "Dukaanka Dharka", phone: "+252 63 7522226", plan: "Basic", price: 30, used: 620, limit: 1500, expiry: "2026-12-12", status: "active" },
+            { id: 4, name: "Mount Royal Hotel", sector: "Hotel", phone: "+252 63 4068129", plan: "Pro", price: 50, used: 410, limit: 4000, expiry: "2026-11-19", status: "suspended" },
+            { id: 5, name: "Hargeisa Book Center", sector: "Maktabad Buugaag", phone: "+252 63 4419900", plan: "Basic", price: 30, used: 430, limit: 1500, expiry: "2026-11-18", status: "suspended" }
+        ];
+
+        function updateStats() {
+            const activeList = clients.filter(c => c.status === 'active');
+            const suspendedList = clients.filter(c => c.status === 'suspended');
+            const revenue = activeList.reduce((sum, c) => sum + c.price, 0);
+            const msgs = clients.reduce((sum, c) => sum + c.used, 0);
+
+            document.getElementById('statRevenue').innerText = `$${revenue}`;
+            document.getElementById('statActive').innerText = activeList.length;
+            document.getElementById('statSuspended').innerText = suspendedList.length;
+            document.getElementById('statMessages').innerText = msgs.toLocaleString();
+            document.getElementById('fAll').innerText = `Dhammaan (${clients.length})`;
+        }
+
+        function filterClients(status) {
+            currentFilter = status;
+            ['fAll', 'fActive', 'fSuspended'].forEach(id => {
+                document.getElementById(id).className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white';
+            });
+            const activeBtn = status === 'all' ? 'fAll' : (status === 'active' ? 'fActive' : 'fSuspended');
+            document.getElementById(activeBtn).className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-slate-700';
+            renderTable();
+        }
+
+        function renderTable() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const tbody = document.getElementById('clientsTableBody');
+
+            const filtered = clients.filter(c => {
+                const matchesFilter = currentFilter === 'all' || c.status === currentFilter;
+                const matchesSearch = c.name.toLowerCase().includes(query) || c.phone.includes(query) || c.sector.toLowerCase().includes(query);
+                return matchesFilter && matchesSearch;
+            });
+
+            tbody.innerHTML = filtered.map(c => {
+                const isActive = c.status === 'active';
+                const pct = Math.min(100, Math.round((c.used / c.limit) * 100));
+                const cleanPhone = c.phone.replace(/[^0-9]/g, '');
+                const reminderMsg = encodeURIComponent(`Asc ${c.name}, waxaan idin xasuusinaynaa in xirmada Kaaliye AI ($${c.price}) ay dhacday. Fadlan ku soo shub ZAAD: 0634509864 ama eDahab: 0654509864 si adeeggu dib ugu furmo.`);
+
+                return `
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="py-4 px-5">
+                        <div class="font-bold text-white">${c.name}</div>
+                        <div class="text-xs text-slate-400">${c.sector}</div>
+                    </td>
+                    <td class="py-4 px-4 text-xs font-mono text-slate-300">${c.phone}</td>
+                    <td class="py-4 px-4">
+                        <span class="text-xs font-bold text-slate-200">${c.plan}</span>
+                        <span class="text-xs text-emerald-400 font-semibold block">$${c.price}/bishii</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="text-xs text-slate-300 mb-1">${c.used.toLocaleString()} / ${c.limit.toLocaleString()}</div>
+                        <div class="w-28 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-full" style="width: ${pct}%"></div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 text-xs ${isActive ? 'text-slate-300' : 'text-rose-400 font-bold'}">${c.expiry}</td>
+                    <td class="py-4 px-4">
+                        ${isActive
+                            ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">● Furan (Active)</span>'
+                            : '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">✕ Xiran (Suspended)</span>'
+                        }
+                    </td>
+                    <td class="py-4 px-5 text-right space-x-1.5 whitespace-nowrap">
+                        ${isActive
+                            ? `<button onclick="toggleClientStatus(${c.id})" class="bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-400 border border-rose-500/30 text-xs font-bold px-3 py-1.5 rounded-lg transition">Xir Adeegga</button>`
+                            : `<button onclick="renewClient(${c.id})" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg transition">✓ Lacag La Helay (Fur +30 Maalmood)</button>
+                               <a href="https://wa.me/${cleanPhone}?text=${reminderMsg}" target="_blank" class="inline-block bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700">Xasuusi</a>`
+                        }
+                    </td>
+                </tr>`;
+            }).join('');
+
+            updateStats();
+        }
+
+        function toggleClientStatus(id) {
+            const client = clients.find(c => c.id === id);
+            if (client) {
+                client.status = 'suspended';
+                renderTable();
+            }
+        }
+
+        function renewClient(id) {
+            const client = clients.find(c => c.id === id);
+            if (client) {
+                const nextMonth = new Date();
+                nextMonth.setDate(nextMonth.getDate() + 30);
+                client.status = 'active';
+                client.used = 0;
+                client.expiry = nextMonth.toISOString().split('T')[0];
+                alert(`Guul! Adeegga ${client.name} dib ayaa loo furay ilaa ${client.expiry}.`);
+                renderTable();
+            }
+        }
+
+        function openAddModal() { document.getElementById('addModal').classList.remove('hidden'); }
+        function closeAddModal() { document.getElementById('addModal').classList.add('hidden'); }
+
+        function addNewClient() {
+            const name = document.getElementById('newName').value.trim();
+            const sector = document.getElementById('newSector').value.trim() || "Ganacsi";
+            const phone = document.getElementById('newPhone').value.trim();
+            const [plan, price, limit] = document.getElementById('newPlan').value.split('|');
+
+            if (!name || !phone) return alert("Fadlan geli magaca ganacsiga iyo lambarka WhatsApp-ka.");
+
+            const nextMonth = new Date();
+            nextMonth.setDate(nextMonth.getDate() + 30);
+
+            clients.unshift({
+                id: Date.now(),
+                name,
+                sector,
+                phone,
+                plan,
+                price: Number(price),
+                used: 0,
+                limit: Number(limit),
+                expiry: nextMonth.toISOString().split('T')[0],
+                status: 'active'
+            });
+
+            closeAddModal();
+            document.getElementById('newName').value = '';
+            document.getElementById('newSector').value = '';
+            document.getElementById('newPhone').value = '';
+            renderTable();
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>
