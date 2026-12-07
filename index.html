@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaaliye AI — Adeegga Macaamiisha WhatsApp 24/7</title>
+    <title>Kaaliye AI — Adeegga Macaamiisha & Ballamaha WhatsApp 24/7</title>
     <style>
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         body { margin: 0; background: #f8fafc; color: #0f172a; }
@@ -13,9 +13,11 @@
         .btn { padding: 9px 15px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-size: 13px; }
         .btn-green { background: #059669; color: #fff; }
         .btn-gray { background: #f1f5f9; color: #334155; }
-        .container { max-width: 960px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; align-items: center; }
+        .container { max-width: 980px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; align-items: center; }
         .badge { background: #d1fae5; color: #065f46; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; }
-        h1 { font-size: 30px; line-height: 1.2; margin: 14px 0; }
+        h1 { font-size: 29px; line-height: 1.25; margin: 14px 0; }
+        .sectors { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .sector-tag { background: #fff; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #334155; }
         .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
         .q-btn { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; margin: 4px 4px 0 0; }
         .phone { background: #fff; border: 4px solid #0f172a; border-radius: 26px; overflow: hidden; max-width: 360px; margin: auto; box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
@@ -38,26 +40,34 @@
             <div class="logo">K</div>
             <div>
                 <div style="font-weight:800; font-size:17px;">Kaaliye <span style="color:#059669;">AI</span></div>
-                <div style="font-size:11px; color:#64748b;">WhatsApp Business Automation • 24/7</div>
+                <div style="font-size:11px; color:#64748b;">WhatsApp Business & Service Automation</div>
             </div>
         </div>
         <div style="display:flex; gap:8px;">
             <button onclick="showTab('demo')" class="btn btn-green">Tijaabi AI</button>
-            <button onclick="showTab('portal')" class="btn btn-gray">Bakhaarka</button>
+            <button onclick="showTab('portal')" class="btn btn-gray">Adeegyada & Alaabta</button>
         </div>
     </nav>
 
     <main id="tab-demo" class="container">
         <div>
             <span class="badge">100% WhatsApp Keliya • Zero App</span>
-            <h1>Kaaliye AI oo 24/7 kuu iibinaya alaabtaada gudaha <span style="color:#059669;">WhatsApp</span></h1>
-            <p style="color:#475569; line-height:1.5;">Macaamiishaadu uma baahna App cusub. WhatsApp-kooda ayay ku soo qorayaan alaabta ay rabaan, AI-guna wuxuu u dirayaa sawirka iyo qiimaha.</p>
+            <h1>Kaaliye AI oo 24/7 kuu maamulaya macaamiishaada gudaha <span style="color:#059669;">WhatsApp</span></h1>
+            <p style="color:#475569; line-height:1.5;">Macaamiishaadu uma baahna App cusub. WhatsApp-kooda ayay ku qabsanayaan ballamaha, tigidhada safarka, ama dalabka alaabta adigoon gacanta ku qaban.</p>
+            
+            <div class="sectors">
+                <span class="sector-tag">🏥 Caafimaadka & Isbitaallada</span>
+                <span class="sector-tag">✈️ Safarrada & Duulimaadyada</span>
+                <span class="sector-tag">👔 Dharka & Ganacsiga</span>
+                <span class="sector-tag">🏨 Hoteellada & Adeegyada</span>
+            </div>
+
             <div class="card">
-                <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Guji su'aal si aad u tijaabiso:</div>
-                <button onclick="quickAsk('Buugga Aabbe Hodan ah ma haysaan?')" class="q-btn">📚 Buugga Aabbe Hodan ah?</button>
-                <button onclick="quickAsk('Kabo Nike ma yaallaan?')" class="q-btn">👟 Kabo Nike ma yaallaan?</button>
-                <button onclick="quickAsk('Makeup Set ma haysaan?')" class="q-btn" style="background:#ffe4e6; color:#be123c; border-color:#fecdd3;">💄 Makeup Set (Go'day)?</button>
-                <button onclick="quickAsk('Dalbo Buugga Aabbe Hodan ah')" class="q-btn" style="background:#dbeafe; color:#1d4ed8; border-color:#bfdbfe;">✅ Dalbo Buugga</button>
+                <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Guji tusaale si aad u tijaabiso Kaaliye AI:</div>
+                <button onclick="quickAsk('Waxaan rabaa ballan dhakhtar (Caafimaad)')" class="q-btn">🏥 Ballan Dhakhtar</button>
+                <button onclick="quickAsk('Tigidhada diyaaradaha & safarrada ma haysaan?')" class="q-btn" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;">✈️ Safar & Tigidh</button>
+                <button onclick="quickAsk('Kabo Nike ma yaallaan?')" class="q-btn" style="background:#fef3c7; color:#b45309; border-color:#fde68a;">👟 Dhar & Kabo</button>
+                <button onclick="quickAsk('Saacadaha shaqada waa goorma?')" class="q-btn" style="background:#f3e8ff; color:#7e22ce; border-color:#e9d5ff;">🕒 Saacadaha Shaqada</button>
             </div>
         </div>
 
@@ -65,12 +75,12 @@
             <div class="wa-head">
                 <div class="wa-avatar">K</div>
                 <div>
-                    <div style="font-weight:700; font-size:14px;">Dukaanka Casriga (Tijaabo)</div>
-                    <div style="font-size:11px; color:#a7f3d0;">Online • Kaaliye AI Bot</div>
+                    <div style="font-weight:700; font-size:14px;">Kaaliye AI — Xarunta Adeegga</div>
+                    <div style="font-size:11px; color:#a7f3d0;">Online • 24/7 Jawaab Degdeg ah</div>
                 </div>
             </div>
             <div id="chat-box" class="chat-box">
-                <div class="msg-bot">Asc walaal! Soo dhowow <b>Dukaanka Casriga</b>. Maxaan maanta kaa caawiyaa?</div>
+                <div class="msg-bot">Asc walaal! Soo dhowow <b>Kaaliye AI</b>. Waxaan kaa caawin karaa ballamaha caafimaadka, safarrada, iyo dalabaadka ganacsiga. Maxaan maanta kuu qabtaa?</div>
             </div>
             <form onsubmit="sendMsg(event)" class="chat-form">
                 <input id="chat-input" type="text" placeholder="Qor fariin WhatsApp...">
@@ -81,17 +91,17 @@
 
     <section id="tab-portal" class="hidden" style="max-width:960px; margin:30px auto; padding:0 16px;">
         <div class="card" style="margin-bottom:20px;">
-            <h3 style="margin-top:0;">Ku Dar Alaab Cusub (Visual Catalog)</h3>
+            <h3 style="margin-top:0;">Ku Dar Adeeg ama Alaab Cusub (Catalog)</h3>
             <form onsubmit="addProduct(event)">
-                <input id="p-name" class="field" required placeholder="Magaca alaabta (tusaale: Saacad Rolex)">
+                <input id="p-name" class="field" required placeholder="Magaca adeegga ama alaabta (tusaale: Baadhitaan Guud / Tigidh / Shaadh)">
                 <input id="p-price" class="field" required type="number" step="0.01" placeholder="Qiimaha ($)">
-                <input id="p-stock" class="field" required type="number" placeholder="Tirada (Stock)">
+                <input id="p-stock" class="field" required type="number" placeholder="Tirada boosaska ama alaabta (Capacity / Stock)">
                 <input id="p-img" class="field" placeholder="Link-ga sawirka (Ikhtiyaari)">
-                <button type="submit" class="btn btn-green" style="width:100%;">+ Ku Dar Bakhaarka</button>
+                <button type="submit" class="btn btn-green" style="width:100%;">+ Ku Dar Nidaamka</button>
             </form>
         </div>
         <div class="card">
-            <h3 style="margin-top:0;">Alaabta Bakhaarka Taalla (Live Stock)</h3>
+            <h3 style="margin-top:0;">Adeegyada & Alaabta Diyaarka ah</h3>
             <div id="product-list" class="grid-3"></div>
         </div>
     </section>
@@ -132,26 +142,3 @@
                 <div style="border:1px solid #e2e8f0; border-radius:12px; padding:10px;">
                     <img src="${p.image}" style="width:100%; height:120px; object-fit:cover; border-radius:8px;">
                     <div style="font-weight:700; font-size:14px; margin-top:6px;">${p.name}</div>
-                    <div style="font-size:12px; color:#64748b;">$${p.price} • Hadhay: <b>${p.stock} xabbo</b></div>
-                </div>
-            `).join('');
-        }
-        async function addProduct(e) {
-            e.preventDefault();
-            await fetch('/api/client/1/products', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: document.getElementById('p-name').value,
-                    price: document.getElementById('p-price').value,
-                    stock: document.getElementById('p-stock').value,
-                    image: document.getElementById('p-img').value
-                })
-            });
-            e.target.reset();
-            loadProducts();
-            alert('Alaabta waa lagu daray bakhaarka!');
-        }
-    </script>
-</body>
-</html>
