@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaaliye AI — Adeegga Macaamiisha WhatsApp 24/7</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .chat-bg { background-color: #EFEAE2; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-extrabold text-xl">K</div>
+                <div>
+                    <h1 class="font-extrabold text-lg text-slate-900 leading-none">Kaaliye <span class="text-emerald-600">AI</span></h1>
+                    <p class="text-xs text-slate-500">WhatsApp Automation • Burco & Geeska Afrika</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="showTab('demo')" id="btn-demo" class="px-4 py-2 rounded-lg text-sm font-bold bg-emerald-600 text-white">Tijaabi AI</button>
+                <button onclick="showTab('portal')" id="btn-portal" class="px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Bakhaarka & Maamulka</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TAB 1: LIVE WHATSAPP DEMO -->
+    <main id="tab-demo" class="max-w-5xl mx-auto px-4 py-8 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold mb-3">100% WhatsApp Keliya • Zero App</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-4">
+                Kaaliye AI oo 24/7 kuu iibinaya alaabtaada gudaha <span class="text-emerald-600">WhatsApp</span>
+            </h2>
+            <p class="text-slate-600 mb-6">
+                Macaamiishaadu uma baahna App cusub. WhatsApp-kooda ayay ku soo qorayaan alaabta ay rabaan, AI-guna wuxuu u dirayaa sawirka alaabta, qiimaha, wuxuuna si otomaatig ah uga jarayaa bakhaarka!
+            </p>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2 text-sm">
+                <p class="font-bold text-slate-800">Tijaabi su'aalahan (Guji midkood):</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="quickAsk('Buugga Aabbe Hodan ah ma haysaan?')" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-lg font-semibold hover:bg-emerald-100">📚 Buugga Aabbe Hodan ah?</button>
+                    <button onclick="quickAsk('Kabo Nike ma yaallaan?')" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-lg font-semibold hover:bg-emerald-100">👟 Kabo Nike ma yaallaan?</button>
+                    <button onclick="quickAsk('Makeup Set ma haysaan?')" class="px-3 py-1.5 bg-rose-50 text-rose-700 rounded-lg font-semibold hover:bg-rose-100">💄 Makeup Set (Go'day)?</button>
+                    <button onclick="quickAsk('Dalbo Buugga Aabbe Hodan ah')" class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg font-semibold hover:bg-blue-100">✅ Dalbo Buugga</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHATSAPP PHONE SIMULATOR -->
+        <div class="bg-white rounded-3xl shadow-xl border-4 border-slate-900 overflow-hidden max-w-sm mx-auto w-full">
+            <div class="bg-[#075E54] text-white p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-400 text-slate-900 font-bold flex items-center justify-center">M</div>
+                <div>
+                    <h3 class="font-bold text-sm">Maktabadda & Dukaanka Burco</h3>
+                    <p class="text-xs text-emerald-200">Online • Kaaliye AI Bot</p>
+                </div>
+            </div>
+            <div id="chat-box" class="chat-bg h-80 p-4 overflow-y-auto space-y-3 text-sm">
+                <div class="bg-white p-3 rounded-xl rounded-tl-none shadow-sm max-w-[85%]">
+                    Asc walaal! Soo dhowow <b>Maktabadda & Dukaanka Casriga Burco</b>. Maxaan maanta kaa caawiyaa?
+                </div>
+            </div>
+            <form onsubmit="sendMsg(event)" class="p-2 bg-slate-100 flex gap-2">
+                <input id="chat-input" type="text" placeholder="Qor fariin WhatsApp..." class="flex-1 px-3 py-2 rounded-full border border-slate-300 text-sm focus:outline-none">
+                <button type="submit" class="bg-[#075E54] text-white px-4 py-2 rounded-full font-bold text-sm">Dir</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- TAB 2: INVENTORY & ADMIN PORTAL -->
+    <section id="tab-portal" class="hidden max-w-5xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-xl font-extrabold mb-4">Ku Dar Alaab Cusub (Visual Catalog)</h3>
+            <form onsubmit="addProduct(event)" class="grid md:grid-cols-4 gap-3">
+                <input id="p-name" required placeholder="Magaca alaabta (tusaale: Saacad)" class="p-2.5 border rounded-lg text-sm">
+                <input id="p-price" required type="number" step="0.01" placeholder="Qiimaha ($)" class="p-2.5 border rounded-lg text-sm">
+                <input id="p-stock" required type="number" placeholder="Tirada (Stock)" class="p-2.5 border rounded-lg text-sm">
+                <input id="p-img" placeholder="Link-ga sawirka (Ikhtiyaari)" class="p-2.5 border rounded-lg text-sm">
+                <button type="submit" class="md:col-span-4 bg-emerald-600 text-white py-2.5 rounded-lg font-bold text-sm hover:bg-emerald-700">+ Ku Dar Bakhaarka</button>
+            </form>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-xl font-extrabold mb-4">Alaabta Bakhaarka Taalla (Live Stock)</h3>
+            <div id="product-list" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <script>
+        function showTab(tab) {
+            document.getElementById('tab-demo').classList.toggle('hidden', tab !== 'demo');
+            document.getElementById('tab-portal').classList.toggle('hidden', tab !== 'portal');
+            if (tab === 'portal') loadProducts();
+        }
+
+        function quickAsk(text) {
+            document.getElementById('chat-input').value = text;
+            sendMsg(new Event('submit'));
+        }
+
+        async function sendMsg(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+
+            const box = document.getElementById('chat-box');
+            box.innerHTML += `<div class="bg-[#DCF8C6] p-3 rounded-xl rounded-tr-none shadow-sm max-w-[85%] ml-auto">${msg}</div>`;
+            box.scrollTop = box.scrollHeight;
+
+            const res = await fetch('/api/demo-chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: msg, client_id: 1 })
+            });
+            const data = await res.json();
+            let imgHtml = data.image ? `<img src="${data.image}" class="w-full h-36 object-cover rounded-lg mb-2">` : '';
+            box.innerHTML += `<div class="bg-white p-3 rounded-xl rounded-tl-none shadow-sm max-w-[85%]">${imgHtml}${data.reply}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function loadProducts() {
+            const res = await fetch('/api/client/1');
+            const data = await res.json();
+            const list = document.getElementById('product-list');
+            list.innerHTML = data.client.products.map(p => `
+                <div class="border rounded-xl p-3 flex flex-col justify-between">
+                    <img src="${p.image}" class="w-full h-32 object-cover rounded-lg mb-2">
+                    <div>
+                        <h4 class="font-bold text-sm">${p.name}</h4>
+                        <p class="text-xs text-slate-500">Qiimaha: <b>$${p.price}</b> • Hadhay: <b class="${p.stock > 0 ? 'text-emerald-600' : 'text-rose-600'}">${p.stock} xabbo</b></p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function addProduct(e) {
+            e.preventDefault();
+            await fetch('/api/client/1/products', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: document.getElementById('p-name').value,
+                    price: document.getElementById('p-price').value,
+                    stock: document.getElementById('p-stock').value,
+                    image: document.getElementById('p-img').value
+                })
+            });
+            e.target.reset();
+            loadProducts();
+            alert('Alaabta waa lagu daray bakhaarka!');
+        }
+    </script>
+</body>
+</html>
