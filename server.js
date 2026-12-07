@@ -109,7 +109,7 @@ async function generateSmartReply(userMessage, clientObj) {
                 { role: "user", content: userMessage }
             ]
         });
-        const res = JSON.parse(response.choices.message.content);
+        const res = JSON.parse(response.choices[0].message.content);
         let replyText = res.reply_text || "Waan ku caawinayaa walaal.";
         const selected = res.product_id ? products.find(p => p.id === Number(res.product_id)) : null;
 
@@ -128,13 +128,13 @@ app.get('/', (req, res) => {
 });
 
 app.post('/api/demo-chat', async (req, res) => {
-    const c = clientsDb.find(x => x.id === Number(req.body.client_id || 1)) || clientsDb;
+    const c = clientsDb.find(x => x.id === Number(req.body.client_id || 1)) || clientsDb[0];
     const result = await generateSmartReply(req.body.message || '', c);
     res.json(result);
 });
 
 app.get('/api/client/:id', (req, res) => {
-    const client = clientsDb.find(x => x.id === Number(req.params.id)) || clientsDb;
+    const client = clientsDb.find(x => x.id === Number(req.params.id)) || clientsDb[0];
     res.json({ client });
 });
 
@@ -175,7 +175,7 @@ app.post('/api/admin/clients', (req, res) => {
         price: Number(req.body.price || 50),
         used: 0,
         limit: 4000,
-        expiry: nextMonth.toISOString().split('T'),
+        expiry: nextMonth.toISOString().split('T')[0],
         status: "active",
         knowledge: `Magaca Shirkadda: ${req.body.name}. Soo dhowow macaamiil!`,
         products: []
@@ -191,7 +191,7 @@ app.post('/api/admin/clients/:id/:action', (req, res) => {
         const nextMonth = new Date();
         nextMonth.setDate(nextMonth.getDate() + 30);
         client.status = 'active';
-        client.expiry = nextMonth.toISOString().split('T');
+        client.expiry = nextMonth.toISOString().split('T')[0];
     }
     res.json({ success: true });
 });
@@ -207,14 +207,17 @@ app.post('/webhook', async (req, res) => {
     const body = req.body;
     if (body.object === 'whatsapp_business_account') {
         try {
-            const value = body.entry?.?.changes?.?.value;
-            const msgObj = value?.messages?.;
+            const entry = body.entry && body.entry[0];
+            const changes = entry && entry.changes && entry.changes[0];
+            const value = changes && changes.value;
+            const msgObj = value && value.messages && value.messages[0];
+
             if (msgObj && msgObj.type === 'text' && WHATSAPP_TOKEN && PHONE_NUMBER_ID) {
                 const senderPhone = msgObj.from;
                 const userText = msgObj.text.body;
-                const clientObj = clientsDb;
+                const clientObj = clientsDb[0];
 
-                const today = new Date().toISOString().split('T');
+                const today = new Date().toISOString().split('T')[0];
                 if (clientObj.status !== 'active' || today > clientObj.expiry || clientObj.used >= clientObj.limit) {
                     clientObj.status = 'suspended';
                     return res.sendStatus(200);
@@ -238,10 +241,3 @@ app.post('/webhook', async (req, res) => {
                         messaging_product: 'whatsapp',
                         to: senderPhone,
                         text: { body: aiRes.reply }
-                    }, { headers });
-                }
-            }
-        } catch (err) {
-            console.error("WhatsApp Webhook Error:", err.message);
-        }
-
