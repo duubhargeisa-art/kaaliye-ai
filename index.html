@@ -17,7 +17,7 @@
         .badge { background: #d1fae5; color: #065f46; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; }
         h1 { font-size: 28px; line-height: 1.25; margin: 12px 0; }
         .sector-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-        .s-btn { background: #fff; border: 2px solid #cbd5e1; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; transition: 0.2s; }
+        .s-btn { background: #fff; border: 2px solid #cbd5e1; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; }
         .s-btn.active { border-color: #059669; background: #ecfdf5; color: #065f46; }
         .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
         .q-btn { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin: 4px 4px 0 0; }
@@ -64,9 +64,7 @@
             </div>
 
             <div class="card">
-                <div id="sector-desc" style="font-size:13.5px; color:#475569; margin-bottom:10px;">
-                    <b>Qaybta Caafimaadka:</b> Bukaanadu WhatsApp-ka ayay ka qabsanayaan ballanta dhakhtarka, baadhitaannada, iyo qiimaha adeegga 24/7.
-                </div>
+                <div id="sector-desc" style="font-size:13.5px; color:#475569; margin-bottom:10px;"></div>
                 <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Guji dalabkan si aad u tijaabiso:</div>
                 <div id="quick-questions"></div>
             </div>
@@ -106,49 +104,51 @@
     </section>
 
     <script>
-        let currentClientId = 1;
-        const sectorsConfig = {
+        var currentClientId = 1;
+        var sectorsConfig = {
             1: {
                 icon: "🏥",
                 title: "Xarunta Caafimaadka & Isbitaalka",
                 desc: "<b>Qaybta Caafimaadka:</b> Bukaanadu WhatsApp-ka ayay ka qabsanayaan ballanta dhakhtarka, baadhitaannada, iyo qiimaha adeegga 24/7.",
                 welcome: "Asc walaal! Soo dhowow <b>Xarunta Caafimaadka</b>. Maanta ma baadhitaan guud baad rabtaa mise dhakhtar gaar ah?",
-                questions: [
-                    "Ballan Dhakhtarka Guud ma heli karaa?",
-                    "Baadhitaanka Ilkaha waa imisa?",
-                    "Qalliinka Indhaha ma bannaan yahay?",
-                    "Ii qabo Ballan Dhakhtarka Guud"
-                ]
+                q1: "Ballan Dhakhtarka Guud ma heli karaa?",
+                q2: "Baadhitaanka Ilkaha waa imisa?",
+                q3: "Qalliinka Indhaha ma bannaan yahay?",
+                q4: "Ii qabo Ballan Dhakhtarka Guud"
             },
             2: {
                 icon: "✈️",
                 title: "Shirkadda Safarrada & Duulimaadyada",
                 desc: "<b>Qaybta Travel & Safarrada:</b> Macaamiishu WhatsApp-ka ayay ka weydiinayaan qiimaha tigidhada, Visa-ha, iyo dalxiiska.",
                 welcome: "Asc walaal! Soo dhowow <b>Shirkadda Safarrada & Duulimaadyada</b>. Xaggee u safraysaa maanta?",
-                questions: [
-                    "Tigidh Duulimaad Dubai ma haysaan?",
-                    "Dal-ku-gal (UAE Visa) waa imisa?",
-                    "Xirmada Xajka ma bannaan tahay?",
-                    "Ii jar Tigidh Duulimaad"
-                ]
+                q1: "Tigidh Duulimaad Dubai ma haysaan?",
+                q2: "Dal-ku-gal (UAE Visa) waa imisa?",
+                q3: "Xirmada Xajka ma bannaan tahay?",
+                q4: "Ii jar Tigidh Duulimaad"
             },
             3: {
                 icon: "👔",
                 title: "Xarunta Dharka & Fashion-ka",
                 desc: "<b>Qaybta Dharka:</b> Macaamiishu waxay arkaan sawirrada dharka iyo kabaha, qiimaha, iyo cabbirrada yaalla iyagoo WhatsApp jooga.",
                 welcome: "Asc walaal! Soo dhowow <b>Xarunta Dharka & Fashion-ka</b>. Maxaan maanta kuu soo dirnaa?",
-                questions: [
-                    "Suudh Casri ah ma haysaan?",
-                    "Kabo Sport Nike ma yaallaan?",
-                    "Saacad Rolex ma haysaan?",
-                    "Dalbo Suudh Casri ah"
-                ]
+                q1: "Suudh Casri ah ma haysaan?",
+                q2: "Kabo Sport Nike ma yaallaan?",
+                q3: "Saacad Rolex ma haysaan?",
+                q4: "Dalbo Suudh Casri ah"
             },
             4: {
                 icon: "🏨",
                 title: "Hoteelka & Maqaayadda Casriga",
                 desc: "<b>Qaybta Hoteellada:</b> Martidu waxay WhatsApp-ka ka qabsanayaan qolalka VIP-ga ah iyo hoolalka shirarka.",
                 welcome: "Asc walaal! Soo dhowow <b>Hoteelka Casriga</b>. Ma qol jiif baad rabtaa mise hool shir?",
-                questions: [
-                    "Qol VIP ah ma bannaan yahay?",
-                    "Hoolka Shirarka waa imisa?",
+                q1: "Qol VIP ah ma bannaan yahay?",
+                q2: "Hoolka Shirarka waa imisa?",
+                q3: "Ii qabo Qol VIP ah",
+                q4: "Ii qabo Hoolka Shirarka"
+            }
+        };
+
+        function selectSector(id) {
+            currentClientId = id;
+            document.getElementById('sec-1').className = (id === 1) ? 's-btn active' : 's-btn';
+            document.getElementById('sec-2').className = (id === 2) ? 's-btn active' : 's-btn';
